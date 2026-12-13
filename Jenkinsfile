@@ -89,8 +89,8 @@ pipeline {
 				echo "Pushing updated manifest to github"
 				withCredentials([
 					usernamePassword(
-						credentialsId: "github-credentials"		
-						usernameVariable: "GIT_USER"
+						credentialsId: "github-credentials",
+						usernameVariable: "GIT_USER",
 						passwordVariable: "GIT_TOKEN"
 					)
 				]) {
