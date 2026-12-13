@@ -6,17 +6,6 @@ pipeline {
 	}
 
 	stages {
-		stage("check staging branch") {
-			steps {
-				script {
-					echo "Running pipeline on branch: ${env.BRANCH_NAME}"
-				}
-			}
-			when {
-				branch "staging"
-			}
-		}
-
 		stage("checkout code") {
 			steps {
 				echo "Pulling code from github"
@@ -85,16 +74,45 @@ pipeline {
 			}
 		}
 
-		stage("run docker compose") {
+		stage("update k8s manifests") {
 			steps {
-				echo "Running docker compose command"
-				sh '''
-					export TAG_NAME="${BUILD_NUMBER}"
-					cp /etc/staging-env/frontend/.env.staging ./frontend/.env.staging 
-					cp /etc/staging-env/backend/.env.staging ./backend/.env.staging 
-					docker compose down
-					docker compose up --build -d
-				'''
+				echo "updating image manifest files"
+				sh """
+					sed -i "s|faizjs/todo-frontend:.*|faizjs/todo-frontend:${BUILD_NUMBER}|g" k8s/deployments/frontend-deployment.yaml
+					sed -i "s|faizjs/todo-backend:.*|faizjs/todo-backend:${BUILD_NUMBER}|g" k8s/deployments/backend-deployment.yaml
+				"""
+			}
+		}
+
+		stage("push manifest to github") {
+			steps {
+				echo "Pushing updated manifest to github"
+				withCredentials([
+					usernamePassword(
+						credentialsId: "github-credentials"		
+						usernameVariable: "GIT_USER"
+						passwordVariable: "GIT_TOKEN"
+					)
+				]) {
+					sh """
+						git config user.name "Jenkins CI"
+						git config user.email "jenkins@example.com"
+						git add k8s/deployments/frontend-deployment.yaml k8s/deployments/backend-deployment.yaml
+						git commit -m "update image tags to ${BUILD_NUMBER} [skip ci]"
+						git push https://${GIT_USER}:${GIT_TOKEN}@github.com/Faiz-js/multi-env-devops-project.git HEAD:production
+					"""
+				}
+			}
+		}
+
+		stage("deploy to kubernetes") {
+			steps {
+				echo "Deploying to kubernetes"
+				sh """
+					kubectl apply -f k8s/deployments/frontend-deployment.yaml
+					kubectl apply -f k8s/deployments/backend-deployment.yaml
+					kubectl rollout status deployment --timeout=180s
+				"""
 			}
 		}
 	}
