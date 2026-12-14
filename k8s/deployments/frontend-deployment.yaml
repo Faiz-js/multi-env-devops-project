@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: todo-frontend-container
-          image: faizjs/todo-frontend:8
+          image: faizjs/todo-frontend:9
           ports:
             - containerPort: 4173
           # envFrom:
