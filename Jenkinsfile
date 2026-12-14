@@ -8,6 +8,7 @@ pipeline {
 	stages {
 		stage("checkout code") {
 			steps {
+				sh "echo 'From Groovy interpolation: ${env.VITE_BACKEND_URL}'"
 				echo "Pulling code from github"
 				checkout scm
 			}			
