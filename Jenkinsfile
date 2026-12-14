@@ -95,8 +95,8 @@ pipeline {
 					)
 				]) {
 					sh """
-						git config user.name "Jenkins CI"
-						git config user.email "jenkins@example.com"
+						git config user.name "Faiz-js"
+						git config user.email "faiz.momin18112003@gmail.com"
 						git add k8s/deployments/frontend-deployment.yaml k8s/deployments/backend-deployment.yaml
 						git commit -m "update image tags to ${BUILD_NUMBER} [skip ci]"
 						git push https://${GIT_USER}:${GIT_TOKEN}@github.com/Faiz-js/multi-env-devops-project.git HEAD:production
