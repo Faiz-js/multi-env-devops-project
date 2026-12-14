@@ -108,11 +108,14 @@ pipeline {
 		stage("deploy to kubernetes") {
 			steps {
 				echo "Deploying to kubernetes"
-				sh """
-					kubectl apply -f k8s/deployments/frontend-deployment.yaml
-					kubectl apply -f k8s/deployments/backend-deployment.yaml
-					kubectl rollout status deployment --timeout=180s
-				"""
+				withCredentials([file(credentialsId: 'k8s-kubeconfig', variable: 'KUBECONFIG')]) {
+					sh """
+						kubectl cluster-info
+						kubectl apply -f k8s/deployments/frontend-deployment.yaml
+						kubectl apply -f k8s/deployments/backend-deployment.yaml
+						kubectl rollout status deployment --timeout=180s
+					"""
+				}
 			}
 		}
 	}
