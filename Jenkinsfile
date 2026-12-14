@@ -8,7 +8,6 @@ pipeline {
 	stages {
 		stage("checkout code") {
 			steps {
-				sh "echo 'From Groovy interpolation: ${env.VITE_BACKEND_URL}'"
 				echo "Pulling code from github"
 				checkout scm
 			}			
@@ -50,7 +49,7 @@ pipeline {
 		stage("build frontend") {
 			steps {
 				echo "Building frontend image"
-				sh "docker build -t faizjs/todo-frontend:${BUILD_NUMBER} ./frontend"
+				sh "docker build -t --build-args VITE_BACKEND_URL=http://backend-service:5000 faizjs/todo-frontend:${BUILD_NUMBER} ./frontend"
 			}
 		}
 
