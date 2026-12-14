@@ -49,7 +49,7 @@ pipeline {
 		stage("build frontend") {
 			steps {
 				echo "Building frontend image"
-				sh "docker build -t faizjs/todo-frontend:${BUILD_NUMBER} ./frontend"
+				sh "docker build --build-arg VITE_BACKEND_URL="" -t faizjs/todo-frontend:${BUILD_NUMBER} ./frontend"
 			}
 		}
 
