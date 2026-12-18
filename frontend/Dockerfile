@@ -6,13 +6,9 @@ COPY package*.json ./
 
 RUN npm ci
 
-ARG VITE_BACKEND_URL
-
-ENV VITE_BACKEND_URL=$VITE_BACKEND_URL
-
 COPY . .
 
-RUN npm run build -- --mode staging
+RUN npm run build
 
 EXPOSE 4173
 
