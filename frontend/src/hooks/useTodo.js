@@ -12,7 +12,7 @@ const useTodo = () => {
 
   const getTodos = async () => {
     try {
-      const res = await fetch(`${import.meta.env.VITE_BACKEND_URL}/api/todos/get-todos`);
+      const res = await fetch(`${import.meta.env.VITE_BACKEND_URL}/todos/get-todos`);
       const data = await res.json();
       setTodos(data);
     } catch (error) {
@@ -22,7 +22,7 @@ const useTodo = () => {
 
   const addTodo = async (todo_description) => {
     try {
-      const res = await fetch(`${import.meta.env.VITE_BACKEND_URL}/api/todos/add-todo`, {
+      const res = await fetch(`${import.meta.env.VITE_BACKEND_URL}/todos/add-todo`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -41,7 +41,7 @@ const useTodo = () => {
 
   const editTodo = async (id, todo_description) => {
     try {
-      const res = await fetch(`${import.meta.env.VITE_BACKEND_URL}/api/todos/edit-todo`, {
+      const res = await fetch(`${import.meta.env.VITE_BACKEND_URL}/todos/edit-todo`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -58,7 +58,7 @@ const useTodo = () => {
   const deleteTodo = async (id) => {
     try {
       const res = await fetch(
-        `${import.meta.env.VITE_BACKEND_URL}/api/todos/delete-todo`,
+        `${import.meta.env.VITE_BACKEND_URL}/todos/delete-todo`,
         {
           method: "DELETE",
           headers: {
