@@ -49,7 +49,8 @@ pipeline {
 		stage("build frontend") {
 			steps {
 				echo "Building frontend image"
-				configFileProvider([configFile(fileId: '59c79a22-4edf-42f1-9eb4-7591236ebe78')]) {
+				configFileProvider([configFile(fileId: '59c79a22-4edf-42f1-9eb4-7591236ebe78', variable: 'FRONTEND_ENV')]) {
+					cp "${FRONTEND_ENV}" ./frontend/.env.production
 					sh 'docker build -t faizjs/todo-frontend:${BUILD_NUMBER} ./frontend'
 				}
 			}
