@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: todo-backend-container
-          image: faizjs/todo-backend:27
+          image: faizjs/todo-backend:28
           ports:
             - containerPort: 5000
           envFrom:
