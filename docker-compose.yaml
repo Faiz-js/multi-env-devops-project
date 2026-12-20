@@ -4,6 +4,7 @@ services:
   frontend:
     build:
       context: ./frontend
+      target: staging
     ports:
       - "4173:4173"
     env_file:
