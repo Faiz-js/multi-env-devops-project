@@ -42,15 +42,3 @@ Alongside application development, this project focuses on building a multi-envi
 | Cloud Infrastructure | AWS EC2 |
 | Version Control | Git, GitHub |
 
----
-
-## 🏗️ Application Architecture
-
-The application follows a three-tier architecture consisting of the frontend, backend, and database.
-
-```mermaid
-flowchart TD
-    A[User / Browser] --> B[Nginx]
-    B --> C[ReactJS Frontend]
-    B --> D[ExpressJS Backend]
-    D --> E[MySQL]
