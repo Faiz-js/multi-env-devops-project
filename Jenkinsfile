@@ -1,34 +1,12 @@
 pipeline {
 	agent any;
 
-	tools {
-		nodejs 'nodejs-24'
-	}
-
 	stages {
 		stage("checkout code") {
 			steps {
 				echo "Pulling code from github"
 				checkout scm
 			}			
-		}
-
-		stage("install frontend dependencies") {
-			steps {
-				echo "Installing frontend dependencies"
-				dir("frontend") {
-					sh "npm install"	
-				}
-			}	
-		}
-
-		stage("install backend dependencies") {
-			steps {
-				echo "Installing backend dependencies"
-				dir("backend") {
-					sh "npm install"
-				}
-			}
 		}
 
 		stage("docker login") {
@@ -61,7 +39,7 @@ pipeline {
 		stage("build backend") {
 			steps {
 				echo "Building backend image"
-				sh "docker build -t faizjs/todo-backend:${BUILD_NUMBER} ./backend"
+				sh "docker build --build-arg ENVIRONMENT=production -t faizjs/todo-backend:${BUILD_NUMBER} ./backend"
 			}
 		}
 
@@ -122,6 +100,12 @@ pipeline {
 					"""
 				}
 			}
+		}
+	}
+
+	post {
+		always {
+			sh 'docker logout'	
 		}
 	}
 }

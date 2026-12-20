@@ -1,5 +1,9 @@
 FROM node:24-alpine
 
+ARG ENVIRONMENT
+
+ENV NODE_ENV=$ENVIRONMENT
+
 WORKDIR /app
 
 COPY package*.json ./
